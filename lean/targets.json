@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-083935-BAE1-KoprowskiLewisHyperrookRecognition",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $k\\ge 1$ and every ordered pair $(A,B)$ of binary $(k+1)\\times k$ faces, is $(A,B)$ a hyperrook placement if and only if each face has exactly one $1$ in every column and at most one $1$ in every row, and the directed graph on the rows defined below is acyclic?",
+          "title": "Intrinsic recognition of Koprowski–Lewis hyperrook placements (§5.3)",
+          "value": "The criterion recognizes the orbit by inspecting the occupied cells of the given arrangement. It makes precise which additional condition, beyond row and column occupancy on the two faces, recovers the simultaneous relabeling of the standard pair."
+        },
+        "zh": {
+          "statement": "对每个整数 $k\\ge 1$ 和每对有序的 $(k+1)\\times k$ 二元矩阵面 $(A,B)$，$(A,B)$ 是超车摆放，是否当且仅当两张面各自每列恰有一个 $1$、每行至多有一个 $1$，并且下文定义的行有向图无环？",
+          "title": "Koprowski–Lewis 超车摆放的内在判定（§5.3）",
+          "value": "这个判据直接从给定摆放的占位单元识别置换轨道，明确说明两张面满足逐行逐列的占位要求后，还需满足什么条件才能由标准有序对同时重标号得到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Brandon Koprowski",
+          "Joel Brewster Lewis"
+        ],
+        "locator": "§5.3, “Intrinsic definition of hyperrook placements,” p. 29, first two paragraphs. The question is introduced after Example 4.3 in §4.1, p. 15.",
+        "path": "README.md",
+        "prior_credit": "Koprowski and Lewis posed the recognition question in §5.3. Definition 4.2 gives the permutation orbit and Lemma 4.7 gives its entrywise form. TrureTuring later gave a complete Lean proof of the occupancy and acyclicity criterion in the first conjunct of HyperrookRecognition.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "0a9661f4d1908adb76c8002b4868d16c0928fc76",
+        "sha256": "5fc01bc39059e59008749d06a724bf076030ee4f8c057155337a3b8c20b8501e"
+      },
+      "state": "preparing",
+      "target_digest": "4ed29e1de069533cc274dfcdb8981480f2a6ca72ab7d0106196085601ab0e9dd"
+    }
+  }
 }
