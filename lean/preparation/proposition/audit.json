@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At k = 1 the faces have two rows and one column. At k = 0 the implication imposes no assertion, in agreement with the paper's positive third dimension.",
+      "clause": "positive_size_and_ordered_faces",
+      "conclusion": "The equivalence applies to every ordered input pair at each allowed size, including pairs that fail the occupancy or acyclicity conditions.",
+      "definitions": "Definition 2.1 identifies the front and back slices of this format. HyperrookBinaryFace k gives each slice Fin (k + 1) rows, Fin k columns and Boolean entries.",
+      "dependencies": "Paper Definition 2.1 on p. 3 fixes the slice interpretation. HyperrookBinaryFace and the initial binders of wishpool_target_prop encode the domain.",
+      "hypotheses": "The size is positive and the entries are binary by type. Occupancy and acyclicity appear on the criterion side of the equivalence.",
+      "nonvacuity": "The size k = 1 and the standard two faces give an allowed input. Each positive k also admits the two all-zero faces.",
+      "quantifiers": "The target starts with a universal natural k and then ranges over both faces independently for each positive k.",
+      "scope_and_credit": "Koprowski and Lewis ask about this orbit in arXiv:2602.22129v1, §5.3. The later TrureTuring theorem also treats k = 0.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The last column's back entry is at the last row without wraparound. At k = 1 the column permutation is the identity and the two row orders yield the two placements.",
+      "clause": "standard_faces_and_simultaneous_orbit",
+      "conclusion": "The two products have entries Eᵢ(σ⁻¹(r), τ⁻¹(j)). Taking τ = π⁻¹ gives the entrywise action in Lemma 4.7 of (mσ, mπ⁻¹) on E.",
+      "definitions": "One-based column j in Definition 2.16 has front row j and back row j+1. Under zero-based indexing these are j.castSucc and j.succ. The Boolean entries become 0 and 1 in ℚ.",
+      "dependencies": "Paper Definitions 2.16 and 4.2 and Lemma 4.7 fix the standard entries and action. The pinned matrix_orbit_iff calculation also identifies the products with submatrix reindexing.",
+      "hypotheses": "The matrices have the shared row and column dimensions. Each permutation product reindexes entries, so the rational representation preserves the same binary orbit over any field.",
+      "nonvacuity": "The standard pair satisfies both equalities with identity witnesses. A pair of all-zero faces fails orbit membership for positive k.",
+      "quantifiers": "For the given ordered pair there is one row permutation and one column permutation. Both witnesses are in scope in both face equalities.",
+      "scope_and_credit": "The standard array and orbit are Koprowski and Lewis's. The rational encoding follows the field-parametric TrureTuring MatrixOrbit definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At positive k each face occupies k of the k+1 rows and leaves one empty. At k = 1 the row implication is automatic, and the single column still requires exactly one occupied row.",
+      "clause": "occupancy_of_each_face",
+      "conclusion": "The uniqueness and row implication enforce one occupied cell per column and at most one per row on each face, exactly as in the frozen question.",
+      "definitions": "A cell is occupied exactly when its Boolean entry is true. The target invokes the same occupancy predicate on the front face and the back face.",
+      "dependencies": "Definition 4.2 yields the paper's forward occupancy observation in §5.3. The frozen hyperrookFaceOccupied definition uses ExistsUnique and equality of column indices.",
+      "hypotheses": "Both occupancy predicates are conjuncts on the right of the equivalence. The left side and the universal input use every binary pair.",
+      "nonvacuity": "The standard faces meet occupancy. An all-zero face violates it at any positive k, and a repeated occupied row can violate it at k = 2 even when each column has one occupied cell.",
+      "quantifiers": "For every column j there is a unique occupied row r. For each row r and all columns i,j, two occupied cells imply i = j.",
+      "scope_and_credit": "Koprowski and Lewis explicitly observe necessity of these occupancy conditions in §5.3. The converse uses the later acyclicity criterion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The relation permits r = s, so a shared occupied cell yields a loop. A row may have no incident arc and remains an element of Fin (k + 1).",
+      "clause": "column_arcs_on_all_rows",
+      "conclusion": "An ordered row pair lies in the Lean relation exactly when the frozen graph has the corresponding directed arc.",
+      "definitions": "The source of the arc is the occupied row of A and the destination is the occupied row of B in the same column. The relation retains isolated rows in its carrier.",
+      "dependencies": "The graph is specified in the frozen README and derived from the ordered front and back faces of Definition 2.1. The pinned Edge definition has this exact existential.",
+      "hypotheses": "The arc relation is defined even for pairs with missing or multiple occupied cells. Occupancy on both faces later gives exactly one arc per column and bounds each directed degree by one.",
+      "nonvacuity": "For k = 1 the standard faces give a directed arc from the first row to the second. Taking both faces equal with one occupied cell gives a loop.",
+      "quantifiers": "Both endpoint variables range over all k+1 rows. One existential column j supplies both endpoint cells of the directed arc.",
+      "scope_and_credit": "The same-column graph is the reformulation used by the frozen registration and TrureTuring's resolution of the question posed in §5.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One loop yields TransGen immediately. An isolated row has no positive-length return, and an ordinary zero-length walk gives no TransGen witness.",
+      "clause": "nonempty_directed_returns",
+      "conclusion": "The right side excludes every positive-length return to any row, including a loop or a two-cycle.",
+      "definitions": "Relation.TransGen is the transitive closure with a one-edge base case. On a finite directed graph a nonempty closed walk contains a directed cycle.",
+      "dependencies": "The frozen README defines acyclicity by nonempty directed walks. Mathlib.Logic.Relation provides TransGen, which the pinned result also uses.",
+      "hypotheses": "This condition uses the same-column relation on all rows. The two face occupancy conditions are separate conjuncts of the recognition criterion.",
+      "nonvacuity": "The standard pair gives an acyclic chain for every allowed k. Identical occupied faces at k = 1 supply occupancy together with a rejected loop.",
+      "quantifiers": "The target universally tests each row r for the existence of a positive-length sequence of arcs starting and ending at r.",
+      "scope_and_credit": "The acyclicity test is the later answer recorded for the §5.3 recognition question. The paper discusses occupancy and a weaker proposed condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The two occupied k = 1 columns give a placement precisely when their rows differ. At k = 3 the arcs 1→2, 2→1 and 3→4 realize disjoint supports and distinct empty rows yet contain a two-cycle.",
+      "clause": "full_recognition_equivalence",
+      "conclusion": "An orbit pair gives a relabeled directed chain and the two occupancy conditions. Conversely, occupancy and acyclicity give a path forest with k+1 vertices and k arcs, hence a single spanning path. Its row order and column labels reconstruct both permutations.",
+      "definitions": "The left side is membership in the simultaneous permutation orbit. The right side joins separate face occupancy with the absence of positive-length returns in the row graph.",
+      "dependencies": "Definition 4.2 and Lemma 4.7 identify the orbit. The first conjunct of the pinned HyperrookRecognition.result proves the entire equivalence, definitionally matching this target on ℚ.",
+      "hypotheses": "Positive size and the types determine the input domain. Every binary pair is included, regardless of its support pattern or the rank of its face difference.",
+      "nonvacuity": "The standard pair satisfies both sides at each positive size. The cyclic occupied example satisfies the local occupancy conjuncts and fails acyclicity.",
+      "quantifiers": "Both directions of the equivalence apply to every positive k and every ordered binary input pair of the stated shape.",
+      "scope_and_credit": "Koprowski and Lewis pose the intrinsic-description question in §5.3 and after Example 4.3. The frozen iff records a concrete answer to that question, and TrureTuring supplies its full formal proof.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ffbf7c870264ae07d33e2d3cecf48275022bb0635d2bf9bea1ac892e6f33203b",
+  "repository": "lean4human/L4H-20261209-083935-BAE1-KoprowskiLewisHyperrookRecognition",
+  "reviewer_operation": "site-review-U21u6PaujxxkABmUnxPXRhj9XphYLdx1Mvb-mTk5vzQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 5.3 asks for a natural description of the full permutation orbit and explicitly notes the necessary occupancy conditions. The frozen manuscript states a concrete answer by adding the absence of positive-length return walks, retaining all positive sizes, both ordered binary slices and the shared permutations of Definition 4.2. Definition 2.16 supplies the two standard occupied rows of each column, and Lemma 4.7 fixes their entrywise action. The Lean target spells out the same definitions and both directions of the proposed characterization. The paper gives the question and the orbit parametrization. The explicit acyclicity equivalence is attributed to the later pinned TrureTuring result.",
+  "source_digest": "5fc01bc39059e59008749d06a724bf076030ee4f8c057155337a3b8c20b8501e",
+  "target_id": "proposition"
+}
