@@ -24,6 +24,30 @@
           "value": "这个判据直接从给定摆放的占位单元识别置换轨道，明确说明两张面满足逐行逐列的占位要求后，还需满足什么条件才能由标准有序对同时重标号得到。"
         }
       },
+      "review": {
+        "boundary_cases": "The least size k = 1 has two rows and one column. The criterion rejects loops as positive-length cycles and includes every row in the graph, even an isolated row.",
+        "correspondence": {
+          "conclusion": "The frozen question asks whether orbit membership is equivalent to precisely the stated occupancy and acyclicity conditions. Its Lean target is the affirmative equivalence.",
+          "correspondence": "The two 0–1 slices map to Boolean matrices. The standard occupied rows j and j+1 become castSucc and succ under zero-based indexing. The common permutations act via matrix multiplication with the transpose on the right. Positive-length row walks are TransGen chains.",
+          "definitions": "Definition 2.1 fixes the front and back slices, Definition 2.16 gives the standard array, and Definition 4.2 and Lemma 4.7 give the shared row and column action. The frozen README fixes the same-column arcs and acyclicity.",
+          "hypotheses": "Every positive k and every ordered pair of binary (k+1) by k faces is included. Occupancy on each face and acyclicity are criterion conjuncts.",
+          "reviewer": "site-review-U21u6PaujxxkABmUnxPXRhj9XphYLdx1Mvb-mTk5vzQ",
+          "scope": "The equivalence gives an intrinsic characterization of the full orbit in §5.3. Conjecture 3.1, the format extensions in §5.2 and the lower-rank questions in §5.4 have separately stated objectives.",
+          "source_statement": "Koprowski and Lewis, arXiv:2602.22129v1, §5.3 p. 29, ask whether the objects of Definition 4.2 have a natural description from their arrangement. The same question is introduced after Example 4.3 on p. 15."
+        },
+        "dependencies": "The source supplies the ordered slices and orbit in Definitions 2.1, 2.16 and 4.2 and Lemma 4.7. Mathlib supplies rational matrix operations, permutation matrices and transitive closure.",
+        "domains": "Positive natural size k, all ordered pairs of Boolean (k+1) by k matrices, all Fin (k+1) row vertices and Fin k column labels. Rational entries are used in the permutation matrix products.",
+        "evidence": {
+          "audit_sha256": "e468f781c9efe9749a39f427e59bd456e86e068a425ad4e09c2edf0fb4b864f9",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ffbf7c870264ae07d33e2d3cecf48275022bb0635d2bf9bea1ac892e6f33203b"
+        },
+        "nonvacuity": "For every positive size the standard pair witnesses orbit membership and yields a directed path on all rows. A common occupied cell gives a loop, and all-zero faces fail occupancy.",
+        "preparer": "site-publication-0a9661f4d1908adb76c8002b4868d16c0928fc76",
+        "reviewer": "site-review-U21u6PaujxxkABmUnxPXRhj9XphYLdx1Mvb-mTk5vzQ",
+        "source_sha256": "5fc01bc39059e59008749d06a724bf076030ee4f8c057155337a3b8c20b8501e",
+        "target_digest": "4ed29e1de069533cc274dfcdb8981480f2a6ca72ab7d0106196085601ab0e9dd"
+      },
       "source": {
         "authors": [
           "Brandon Koprowski",
@@ -35,7 +59,7 @@
         "revision": "0a9661f4d1908adb76c8002b4868d16c0928fc76",
         "sha256": "5fc01bc39059e59008749d06a724bf076030ee4f8c057155337a3b8c20b8501e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4ed29e1de069533cc274dfcdb8981480f2a6ca72ab7d0106196085601ab0e9dd"
     }
   }
